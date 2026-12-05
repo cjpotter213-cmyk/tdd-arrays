@@ -11,6 +11,7 @@
  */
 export function getFirst(array) {
   // TODO
+  return array[0];
 }
 
 /**
@@ -26,6 +27,7 @@ export function getFirst(array) {
  */
 export function getLast(array) {
   // TODO
+  return array[array.length - 1];
 }
 
 /**
@@ -43,6 +45,10 @@ export function getLast(array) {
  */
 export function getFirstLast(array) {
   // TODO
+
+  if (array.length <= 1) {
+    return array;
+  } else return [array[0], array[array.length - 1]];
 }
 
 /**
@@ -60,6 +66,10 @@ export function getFirstLast(array) {
  */
 export function sharesFirstLetter(str1, str2) {
   // TODO
+  if (str1.length === 0 || str2.length === 0) {
+    return false;
+  }
+  return str1[0] === str2[0];
 }
 
 /**
@@ -75,6 +85,12 @@ export function sharesFirstLetter(str1, str2) {
  */
 export function quintuple(numbers) {
   // TODO
+  let i = 0;
+  while (i < numbers.length) {
+    numbers[i] *= 5;
+    i++;
+  }
+  return numbers;
 }
 
 /**
@@ -96,6 +112,14 @@ export function quintuple(numbers) {
  */
 export function pluralize(words) {
   // TODO
+  for (let i = 0; i < words.length; i++) {
+    if (!words[i].endsWith("s")) {
+      words[i] += "s";
+    } else if (words[i].endsWith("s")) {
+      words[i] += "es";
+    }
+  }
+  return words;
 }
 
 /**
@@ -113,6 +137,13 @@ export function pluralize(words) {
  */
 export function countAttendance(attendance) {
   // TODO
+  let present = 0;
+  for (let i = 0; i < attendance.length; i++) {
+    if (attendance[i]) {
+      present += 1;
+    } else present + 0;
+  }
+  return present;
 }
 
 /**
@@ -129,6 +160,16 @@ export function countAttendance(attendance) {
  */
 export function getLongestWord(sentence) {
   // TODO
+  let longestWord = "";
+
+  for (let i = 0; i < sentence.length; i++) {
+    if (sentence[i].length > longestWord.length) {
+      longestWord = sentence[i];
+    }
+  }
+  if (sentence.length === 0) {
+    return null;
+  } else return longestWord;
 }
 
 /**
@@ -146,6 +187,13 @@ export function getLongestWord(sentence) {
  */
 export function findSong(playlist, song) {
   // TODO
+
+  for (let i = 0; i < playlist.length; i++) {
+    if (playlist[i] === song) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 /**
@@ -163,4 +211,12 @@ export function findSong(playlist, song) {
  */
 export function findSpy(map) {
   // TODO
+  for (let i = 0; i < map.length; i++) {
+    for (let j = 0; j < map[i].length; j++) {
+      if (map[i][j] === "spy") {
+        return [i, j];
+      }
+    }
+  }
+  return null;
 }
